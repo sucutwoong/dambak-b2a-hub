@@ -7,7 +7,7 @@
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "symbol": "USDC",
   "decimals": 6,
-  "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+  "payTo": "",
   "verifyMode": "hybrid",
   "documentation": "https://mcp.dambak.dev/llms.txt",
   "resources": [
@@ -23,7 +23,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "500",
       "priceUsd": 0.0005,
       "deterministic": true,
@@ -79,7 +79,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "1000",
       "priceUsd": 0.001,
       "deterministic": true,
@@ -113,7 +113,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "1000",
       "priceUsd": 0.001,
       "deterministic": true,
@@ -142,7 +142,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "1500",
       "priceUsd": 0.0015,
       "deterministic": true,
@@ -235,6 +235,70 @@
       }
     },
     {
+      "id": "s1_list_products",
+      "sector": "sector1",
+      "title": "List Sector 1 Refined Data Products",
+      "description": "Browse pre-refined Korean statutory calendar, deadline, withholding, severance, brokerage, and sigungu datasets (metadata only).",
+      "restUrl": "https://mcp.dambak.dev/api/v1/sector1/s1_list_products",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/sector1",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "",
+      "priceMicros": "500",
+      "priceUsd": 0.0005,
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "default": "active"
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "s1_get_product",
+      "sector": "sector1",
+      "title": "Fetch Sector 1 Refined Data Product",
+      "description": "Retrieve full pre-computed JSON payload of a Sector 1 statutory calendar, deadline schedule, or tax/labor matrix product.",
+      "restUrl": "https://mcp.dambak.dev/api/v1/sector1/s1_get_product",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/sector1",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "",
+      "priceMicros": "2000",
+      "priceUsd": 0.002,
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ]
+      }
+    },
+    {
       "id": "s3_get_latest_diffs",
       "sector": "sector3",
       "title": "Latest Korean Public Policy & Notice Diff Events",
@@ -246,7 +310,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "2000",
       "priceUsd": 0.002,
       "deterministic": true,
@@ -286,7 +350,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "2000",
       "priceUsd": 0.002,
       "deterministic": true,
@@ -318,7 +382,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "2500",
       "priceUsd": 0.0025,
       "deterministic": true,
@@ -354,7 +418,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "4000",
       "priceUsd": 0.004,
       "deterministic": false,
@@ -371,6 +435,70 @@
       }
     },
     {
+      "id": "s3_list_products",
+      "sector": "sector3",
+      "title": "List Sector 3 Refined Policy & Grant Products",
+      "description": "Browse pre-refined Korean grant dossiers, regulation briefs, and live digest products (metadata only).",
+      "restUrl": "https://mcp.dambak.dev/api/v1/sector3/s3_list_products",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/sector3",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "",
+      "priceMicros": "500",
+      "priceUsd": 0.0005,
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "default": "active"
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "s3_get_product",
+      "sector": "sector3",
+      "title": "Fetch Sector 3 Refined Data Product",
+      "description": "Retrieve full structured payload of a Sector 3 refined grant dossier, law brief, or live digest product.",
+      "restUrl": "https://mcp.dambak.dev/api/v1/sector3/s3_get_product",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/sector3",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "",
+      "priceMicros": "3000",
+      "priceUsd": 0.003,
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ]
+      }
+    },
+    {
       "id": "s2_parse_hwp_hwpx",
       "sector": "sector2",
       "title": "Lossless HWP v5 & HWPX Document/Table Parser",
@@ -382,7 +510,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "5000",
       "priceUsd": 0.005,
       "deterministic": true,
@@ -416,7 +544,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "2000",
       "priceUsd": 0.002,
       "deterministic": false,
@@ -448,7 +576,7 @@
       "network": "base",
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "payTo": "",
       "priceMicros": "8000",
       "priceUsd": 0.008,
       "deterministic": false,
@@ -481,6 +609,70 @@
         },
         "required": [
           "url"
+        ]
+      }
+    },
+    {
+      "id": "s2_list_products",
+      "sector": "sector2",
+      "title": "List Sector 2 Refined Document & Table Products",
+      "description": "Browse pre-parsed HWP/HWPX merged-table packs and Korean clean web dossier products (metadata only).",
+      "restUrl": "https://mcp.dambak.dev/api/v1/sector2/s2_list_products",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/sector2",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "",
+      "priceMicros": "500",
+      "priceUsd": 0.0005,
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "default": "active"
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "s2_get_product",
+      "sector": "sector2",
+      "title": "Fetch Sector 2 Refined Document Product",
+      "description": "Retrieve full parsed 2D tables and Markdown payload of a Sector 2 HWP/HWPX or clean web dossier product.",
+      "restUrl": "https://mcp.dambak.dev/api/v1/sector2/s2_get_product",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/sector2",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "",
+      "priceMicros": "4000",
+      "priceUsd": 0.004,
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
         ]
       }
     }

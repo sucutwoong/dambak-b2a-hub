@@ -23,6 +23,7 @@
   "serverJson": "https://mcp.dambak.dev/server.json",
   "x402Manifest": "https://mcp.dambak.dev/.well-known/x402",
   "openapi": "https://mcp.dambak.dev/openapi.json",
+  "productsCatalogUrl": "https://mcp.dambak.dev/api/v1/products",
   "sectors": [
     {
       "shortId": "sector1",
@@ -31,12 +32,14 @@
       "description": "Zero-hallucination Korean statutory business days (T+N, substitute holidays, Civil Act Art.161), business/corporate ID checksum & name normalization, address/administrative code normalization, and Decimal-exact labor/tax/VAT/brokerage fee calculators.",
       "endpoint": "https://mcp.dambak.dev/mcp/sector1",
       "agentCard": "https://mcp.dambak.dev/sectors/sector1/.well-known/agent.json",
-      "toolsCount": 4,
+      "toolsCount": 6,
       "tools": [
         "s1_kr_business_day_calc",
         "s1_kr_biz_id_verify_normalize",
         "s1_kr_address_normalize",
-        "s1_kr_labor_tax_calc"
+        "s1_kr_labor_tax_calc",
+        "s1_list_products",
+        "s1_get_product"
       ]
     },
     {
@@ -46,12 +49,14 @@
       "description": "Continuously tracked Korean policy, regulation, grant, and public notice state & diff feed plus clause-level semantic diffing and numeric delta extraction (money, percent, dates).",
       "endpoint": "https://mcp.dambak.dev/mcp/sector3",
       "agentCard": "https://mcp.dambak.dev/sectors/sector3/.well-known/agent.json",
-      "toolsCount": 4,
+      "toolsCount": 6,
       "tools": [
         "s3_get_latest_diffs",
         "s3_search_notices_and_specs",
         "s3_compute_document_diff",
-        "s3_check_url_delta"
+        "s3_check_url_delta",
+        "s3_list_products",
+        "s3_get_product"
       ]
     },
     {
@@ -61,13 +66,15 @@
       "description": "Pure-stdlib HWP v5 (OLE2) and HWPX (OWPML) parser with 2D merged-cell table recovery, Korean CP949/EUC-KR/Naver-iframe clean web-to-markdown reader, and isolated headless PNG/PDF SHA-256 evidence snapshots.",
       "endpoint": "https://mcp.dambak.dev/mcp/sector2",
       "agentCard": "https://mcp.dambak.dev/sectors/sector2/.well-known/agent.json",
-      "toolsCount": 3,
+      "toolsCount": 5,
       "tools": [
         "s2_parse_hwp_hwpx",
         "s2_clean_kr_web_reader",
-        "s2_capture_evidence_snapshot"
+        "s2_capture_evidence_snapshot",
+        "s2_list_products",
+        "s2_get_product"
       ]
     }
   ],
-  "totalTools": 11
+  "totalTools": 17
 }
