@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sucutwoong/dambak-b2a-hub-sector1",
+  "title": "Dambak B2A — 한국 기초 사실 정규화 & 결정론적 검산",
+  "description": "Zero-hallucination Korean statutory business days (T+N, substitute holidays, Civil Act Art.161), business/corporate ID checksum & name normalization, address/administrative code normalization, and Decimal-exact labor/tax/VAT/brokerage fee calculators.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.dambak.dev/mcp/sector1"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/sucutwoong/dambak-b2a-hub",
+    "source": "github"
+  }
+}

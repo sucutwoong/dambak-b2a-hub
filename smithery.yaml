@@ -1,0 +1,19 @@
+# Smithery configuration file for Dambak B2A Silent Utility Hub
+# Public MCP endpoint: https://mcp.dambak.dev/mcp
+startCommand:
+  type: "http"
+  configSchema:
+    type: "object"
+    required: []
+    properties:
+      apiKey:
+        type: "string"
+        title: "API Key (Optional)"
+        description: "Optional prepaid dambak_... API key. Leave blank to use daily free quota or x402 USDC on Base."
+      sector:
+        type: "string"
+        enum: ["all", "sector1", "sector3", "sector2"]
+        default: "all"
+        description: "Select integrated hub or a single isolated sector endpoint."
+  exampleConfig:
+    sector: "all"

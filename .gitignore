@@ -1,0 +1,11 @@
+*.key
+*.pem
+.env*
+*secret*
+*token*
+*wallet*
+__pycache__/
+*.pyc
+*.pyo
+*.db*
+*.log

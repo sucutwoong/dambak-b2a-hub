@@ -1,0 +1,73 @@
+{
+  "name": "dambak-b2a-hub",
+  "title": "Dambak B2A Silent Utility Hub",
+  "version": "1.0.0",
+  "description": "Stateless Streamable HTTP MCP server providing Korean ground-truth normalization, public regulatory/grant diff streams, and HWP/HWPX document parsing.",
+  "endpoint": "https://mcp.dambak.dev/mcp",
+  "transport": "streamable-http",
+  "supportedProtocolVersions": [
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "authentication": {
+    "schemes": [
+      "bearer",
+      "apiKey",
+      "x402"
+    ],
+    "freeTierDailyQuota": true,
+    "x402Network": "base",
+    "x402Asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "documentation": "https://mcp.dambak.dev/llms.txt",
+  "serverJson": "https://mcp.dambak.dev/server.json",
+  "x402Manifest": "https://mcp.dambak.dev/.well-known/x402",
+  "openapi": "https://mcp.dambak.dev/openapi.json",
+  "sectors": [
+    {
+      "shortId": "sector1",
+      "sectorId": "sector1_ground_truth",
+      "name": "한국 기초 사실 정규화 & 결정론적 검산",
+      "description": "Zero-hallucination Korean statutory business days (T+N, substitute holidays, Civil Act Art.161), business/corporate ID checksum & name normalization, address/administrative code normalization, and Decimal-exact labor/tax/VAT/brokerage fee calculators.",
+      "endpoint": "https://mcp.dambak.dev/mcp/sector1",
+      "agentCard": "https://mcp.dambak.dev/sectors/sector1/.well-known/agent.json",
+      "toolsCount": 4,
+      "tools": [
+        "s1_kr_business_day_calc",
+        "s1_kr_biz_id_verify_normalize",
+        "s1_kr_address_normalize",
+        "s1_kr_labor_tax_calc"
+      ]
+    },
+    {
+      "shortId": "sector3",
+      "sectorId": "sector3_diff_stream",
+      "name": "공공 입찰·법령/고시 변경분(Diff) 스트림",
+      "description": "Continuously tracked Korean policy, regulation, grant, and public notice state & diff feed plus clause-level semantic diffing and numeric delta extraction (money, percent, dates).",
+      "endpoint": "https://mcp.dambak.dev/mcp/sector3",
+      "agentCard": "https://mcp.dambak.dev/sectors/sector3/.well-known/agent.json",
+      "toolsCount": 4,
+      "tools": [
+        "s3_get_latest_diffs",
+        "s3_search_notices_and_specs",
+        "s3_compute_document_diff",
+        "s3_check_url_delta"
+      ]
+    },
+    {
+      "shortId": "sector2",
+      "sectorId": "sector2_doc_web",
+      "name": "HWP/HWPX 무손실 표 파서 & 한국형 클린 리더/증빙 스냅샷",
+      "description": "Pure-stdlib HWP v5 (OLE2) and HWPX (OWPML) parser with 2D merged-cell table recovery, Korean CP949/EUC-KR/Naver-iframe clean web-to-markdown reader, and isolated headless PNG/PDF SHA-256 evidence snapshots.",
+      "endpoint": "https://mcp.dambak.dev/mcp/sector2",
+      "agentCard": "https://mcp.dambak.dev/sectors/sector2/.well-known/agent.json",
+      "toolsCount": 3,
+      "tools": [
+        "s2_parse_hwp_hwpx",
+        "s2_clean_kr_web_reader",
+        "s2_capture_evidence_snapshot"
+      ]
+    }
+  ],
+  "totalTools": 11
+}
