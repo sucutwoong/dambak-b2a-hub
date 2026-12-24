@@ -2,8 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sucutwoong/dambak-b2a-hub-sector2",
   "title": "Dambak B2A — HWP/HWPX 무손실 표 파서 & 한국형 클린 리더/증빙 스냅샷",
-  "description": "Pure-stdlib HWP v5 (OLE2) and HWPX (OWPML) parser with 2D merged-cell table recovery, Korean CP949/EUC-KR/Naver-iframe clean web-to-markdown reader, and isolated headless PNG/PDF SHA-256 evidence snapshots.",
+  "description": "Lossless HWP v5.0 & HWPX merged-table parser, Korean web reader, and SHA-256 web snapshots.",
   "version": "1.0.0",
+  "websiteUrl": "https://mcp.dambak.dev",
   "remotes": [
     {
       "type": "streamable-http",

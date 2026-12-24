@@ -2,8 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sucutwoong/dambak-b2a-hub-sector3",
   "title": "Dambak B2A — 공공 입찰·법령/고시 변경분(Diff) 스트림",
-  "description": "Continuously tracked Korean policy, regulation, grant, and public notice state & diff feed plus clause-level semantic diffing and numeric delta extraction (money, percent, dates).",
+  "description": "Korean legislation, policy, and SME/startup grant semantic diff stream with clause tracking.",
   "version": "1.0.0",
+  "websiteUrl": "https://mcp.dambak.dev",
   "remotes": [
     {
       "type": "streamable-http",
