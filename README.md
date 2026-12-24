@@ -34,7 +34,7 @@
 - Daily free tier quota is enabled per IP for zero-friction evaluation.
 - Paid access accepts `Authorization: Bearer dambak_...`, `X-API-Key`, or `x402` (`X-PAYMENT` / `PAYMENT-SIGNATURE`).
 - **Network:** `base` (Base USDC: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
-- **PayTo:** `(configured on server)`
+- **PayTo:** `0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e`
 
 ## Quick Connect (Streamable HTTP Direct — Primary)
 ```bash
