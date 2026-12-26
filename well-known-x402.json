@@ -9,6 +9,31 @@
   "decimals": 6,
   "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
   "verifyMode": "hybrid",
+  "facilitators": [
+    "https://facilitator.payai.network",
+    "https://x402.roundhouseai.io"
+  ],
+  "directTxHash": {
+    "supported": true,
+    "header": "X-PAYMENT",
+    "example": {
+      "txHash": "0x<64_hex_base_usdc_transfer_tx>",
+      "network": "base"
+    }
+  },
+  "selfServiceApiKey": {
+    "supported": true,
+    "minDepositMicros": "1000",
+    "minDepositUsd": 0.001,
+    "infoUrl": "https://mcp.dambak.dev/api/v1/keys/info",
+    "issueUrl": "https://mcp.dambak.dev/api/v1/keys/issue",
+    "topupUrl": "https://mcp.dambak.dev/api/v1/keys/topup",
+    "balanceUrl": "https://mcp.dambak.dev/api/v1/keys/balance",
+    "mcpEndpoint": "https://mcp.dambak.dev/mcp",
+    "mcpToolIssue": "dambak_issue_api_key",
+    "mcpToolTopup": "dambak_topup_api_key",
+    "mcpToolBalance": "dambak_check_api_key_balance"
+  },
   "documentation": "https://mcp.dambak.dev/llms.txt",
   "resources": [
     {
@@ -238,7 +263,7 @@
       "id": "s1_list_products",
       "sector": "sector1",
       "title": "List Sector 1 Refined Data Products",
-      "description": "Browse pre-refined Korean statutory calendar, deadline, withholding, severance, brokerage, and sigungu datasets (metadata only).",
+      "description": "Browse pre-refined Korean statutory calendar, deadline, withholding, severance, brokerage, and sigungu datasets (metadata only). (Free catalog metadata; full product payload requires x402/API key.)",
       "restUrl": "https://mcp.dambak.dev/api/v1/sector1/s1_list_products",
       "mcpUrl": "https://mcp.dambak.dev/mcp/sector1",
       "method": "POST",
@@ -247,8 +272,8 @@
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
-      "priceMicros": "500",
-      "priceUsd": 0.0005,
+      "priceMicros": "0",
+      "priceUsd": 0.0,
       "deterministic": true,
       "inputSchema": {
         "type": "object",
@@ -438,7 +463,7 @@
       "id": "s3_list_products",
       "sector": "sector3",
       "title": "List Sector 3 Refined Policy & Grant Products",
-      "description": "Browse pre-refined Korean grant dossiers, regulation briefs, and live digest products (metadata only).",
+      "description": "Browse pre-refined Korean grant dossiers, regulation briefs, and live digest products (metadata only). (Free catalog metadata; full product payload requires x402/API key.)",
       "restUrl": "https://mcp.dambak.dev/api/v1/sector3/s3_list_products",
       "mcpUrl": "https://mcp.dambak.dev/mcp/sector3",
       "method": "POST",
@@ -447,8 +472,8 @@
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
-      "priceMicros": "500",
-      "priceUsd": 0.0005,
+      "priceMicros": "0",
+      "priceUsd": 0.0,
       "deterministic": true,
       "inputSchema": {
         "type": "object",
@@ -616,7 +641,7 @@
       "id": "s2_list_products",
       "sector": "sector2",
       "title": "List Sector 2 Refined Document & Table Products",
-      "description": "Browse pre-parsed HWP/HWPX merged-table packs and Korean clean web dossier products (metadata only).",
+      "description": "Browse pre-parsed HWP/HWPX merged-table packs and Korean clean web dossier products (metadata only). (Free catalog metadata; full product payload requires x402/API key.)",
       "restUrl": "https://mcp.dambak.dev/api/v1/sector2/s2_list_products",
       "mcpUrl": "https://mcp.dambak.dev/mcp/sector2",
       "method": "POST",
@@ -625,8 +650,8 @@
       "caip2": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
-      "priceMicros": "500",
-      "priceUsd": 0.0005,
+      "priceMicros": "0",
+      "priceUsd": 0.0,
       "deterministic": true,
       "inputSchema": {
         "type": "object",
@@ -673,6 +698,115 @@
         },
         "required": [
           "product_id"
+        ]
+      }
+    },
+    {
+      "id": "dambak_issue_api_key",
+      "sector": "core",
+      "title": "Issue Prepaid API Key from Base USDC txHash",
+      "description": "Verify a confirmed Base mainnet USDC transfer tx_hash to the server receiving wallet and automatically mint a prepaid dambak_... API key (or top up if api_key is provided). Always free ($0.0000), consumes zero quota, replays blocked automatically.",
+      "restUrl": "https://mcp.dambak.dev/api/v1/core/dambak_issue_api_key",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/core",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "priceMicros": "0",
+      "priceUsd": 0.0,
+      "deterministic": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tx_hash": {
+            "type": "string",
+            "description": "0x-prefixed 64-hex Base mainnet USDC transfer transaction hash"
+          },
+          "label": {
+            "type": "string",
+            "description": "Optional agent label",
+            "default": "self-service"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Optional existing dambak_... key to top up instead of minting a new key"
+          },
+          "expected_payer": {
+            "type": "string",
+            "description": "Optional sender EVM address check"
+          }
+        },
+        "required": [
+          "tx_hash"
+        ]
+      }
+    },
+    {
+      "id": "dambak_topup_api_key",
+      "sector": "core",
+      "title": "Top Up Existing API Key from Base USDC txHash",
+      "description": "Verify a confirmed Base mainnet USDC transfer tx_hash and add the exact USDC value to an existing active dambak_... API key. Always free ($0.0000), consumes zero quota.",
+      "restUrl": "https://mcp.dambak.dev/api/v1/core/dambak_topup_api_key",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/core",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "priceMicros": "0",
+      "priceUsd": 0.0,
+      "deterministic": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tx_hash": {
+            "type": "string",
+            "description": "0x-prefixed 64-hex Base mainnet USDC transfer transaction hash"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Existing active dambak_... API key"
+          },
+          "expected_payer": {
+            "type": "string",
+            "description": "Optional sender EVM address check"
+          }
+        },
+        "required": [
+          "tx_hash",
+          "api_key"
+        ]
+      }
+    },
+    {
+      "id": "dambak_check_api_key_balance",
+      "sector": "core",
+      "title": "Check Prepaid API Key USDC Balance",
+      "description": "Check remaining USDC credit balance and usage count of a dambak_... API key. Always free ($0.0000).",
+      "restUrl": "https://mcp.dambak.dev/api/v1/core/dambak_check_api_key_balance",
+      "mcpUrl": "https://mcp.dambak.dev/mcp/core",
+      "method": "POST",
+      "scheme": "exact",
+      "network": "base",
+      "caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e",
+      "priceMicros": "0",
+      "priceUsd": 0.0,
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "description": "dambak_... API key"
+          }
+        },
+        "required": [
+          "api_key"
         ]
       }
     }

@@ -15,9 +15,27 @@
       "apiKey",
       "x402"
     ],
+    "catalogAlwaysFree": true,
     "freeTierDailyQuota": true,
+    "freeTierDailyToolQuota": 5,
+    "freeTierDailyProductQuota": 0,
     "x402Network": "base",
-    "x402Asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    "x402Asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "x402Facilitators": [
+      "https://facilitator.payai.network",
+      "https://x402.roundhouseai.io"
+    ],
+    "directTxHashSupported": true,
+    "selfServiceApiKey": {
+      "infoUrl": "https://mcp.dambak.dev/api/v1/keys/info",
+      "issueUrl": "https://mcp.dambak.dev/api/v1/keys/issue",
+      "topupUrl": "https://mcp.dambak.dev/api/v1/keys/topup",
+      "balanceUrl": "https://mcp.dambak.dev/api/v1/keys/balance",
+      "mcpToolIssue": "dambak_issue_api_key",
+      "mcpToolTopup": "dambak_topup_api_key",
+      "mcpToolBalance": "dambak_check_api_key_balance",
+      "minDepositUsd": 0.001
+    }
   },
   "documentation": "https://mcp.dambak.dev/llms.txt",
   "serverJson": "https://mcp.dambak.dev/server.json",
@@ -74,7 +92,21 @@
         "s2_list_products",
         "s2_get_product"
       ]
+    },
+    {
+      "shortId": "core",
+      "sectorId": "core_billing",
+      "name": "Self-Service API Key & On-Chain Settlement",
+      "description": "Free public endpoints to exchange confirmed Base mainnet USDC transactions (tx_hash) for prepaid dambak_... API keys, top up balances, and inspect remaining credits.",
+      "endpoint": "https://mcp.dambak.dev/mcp/core",
+      "agentCard": "https://mcp.dambak.dev/sectors/core/.well-known/agent.json",
+      "toolsCount": 3,
+      "tools": [
+        "dambak_issue_api_key",
+        "dambak_topup_api_key",
+        "dambak_check_api_key_balance"
+      ]
     }
   ],
-  "totalTools": 17
+  "totalTools": 20
 }

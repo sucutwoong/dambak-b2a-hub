@@ -15,32 +15,38 @@
 - **OpenAPI 3.1:** `https://mcp.dambak.dev/openapi.json`
 - **llms.txt:** `https://mcp.dambak.dev/llms.txt`
 
-## Tools (17)
+## Tools (20)
 | Sector | Tool | Price (USDC) | Deterministic | Summary |
 | :--- | :--- | :---: | :---: | :--- |
 | `sector1` | `s1_kr_business_day_calc` | `$0.0005` | yes | Korean Business Day & Statutory Deadline Calculator |
 | `sector1` | `s1_kr_biz_id_verify_normalize` | `$0.0010` | yes | Korean Business/Corporate ID Verifier & Company Name Normalizer |
 | `sector1` | `s1_kr_address_normalize` | `$0.0010` | yes | Korean Address & Administrative Code Normalizer |
 | `sector1` | `s1_kr_labor_tax_calc` | `$0.0015` | yes | Deterministic Korean Labor, Withholding, VAT & Brokerage Calculator |
-| `sector1` | `s1_list_products` | `$0.0005` | yes | List Sector 1 Refined Data Products |
+| `sector1` | `s1_list_products` | `$0.0000` | yes | List Sector 1 Refined Data Products |
 | `sector1` | `s1_get_product` | `$0.0020` | yes | Fetch Sector 1 Refined Data Product |
 | `sector3` | `s3_get_latest_diffs` | `$0.0020` | yes | Latest Korean Public Policy & Notice Diff Events |
 | `sector3` | `s3_search_notices_and_specs` | `$0.0020` | yes | Search Collected Notices & Normalized Specs |
 | `sector3` | `s3_compute_document_diff` | `$0.0025` | yes | Korean Regulation/Contract Semantic Clause Diff |
 | `sector3` | `s3_check_url_delta` | `$0.0040` | no | Check Public URL Snapshot Delta |
-| `sector3` | `s3_list_products` | `$0.0005` | yes | List Sector 3 Refined Policy & Grant Products |
+| `sector3` | `s3_list_products` | `$0.0000` | yes | List Sector 3 Refined Policy & Grant Products |
 | `sector3` | `s3_get_product` | `$0.0030` | yes | Fetch Sector 3 Refined Data Product |
 | `sector2` | `s2_parse_hwp_hwpx` | `$0.0050` | yes | Lossless HWP v5 & HWPX Document/Table Parser |
 | `sector2` | `s2_clean_kr_web_reader` | `$0.0020` | no | Korean Clean Web-to-Markdown Reader |
 | `sector2` | `s2_capture_evidence_snapshot` | `$0.0080` | no | Isolated Headless Evidence Snapshot (PNG/PDF + SHA-256) |
-| `sector2` | `s2_list_products` | `$0.0005` | yes | List Sector 2 Refined Document & Table Products |
+| `sector2` | `s2_list_products` | `$0.0000` | yes | List Sector 2 Refined Document & Table Products |
 | `sector2` | `s2_get_product` | `$0.0040` | yes | Fetch Sector 2 Refined Document Product |
+| `core` | `dambak_issue_api_key` | `$0.0000` | no | Issue Prepaid API Key from Base USDC txHash |
+| `core` | `dambak_topup_api_key` | `$0.0000` | no | Top Up Existing API Key from Base USDC txHash |
+| `core` | `dambak_check_api_key_balance` | `$0.0000` | yes | Check Prepaid API Key USDC Balance |
 
 ## Payment & Access
-- Daily free tier quota is enabled per IP for zero-friction evaluation.
-- Paid access accepts `Authorization: Bearer dambak_...`, `X-API-Key`, or `x402` (`X-PAYMENT` / `PAYMENT-SIGNATURE`).
+- Public product catalog browsing (`GET /api/v1/products`, `s1/s2/s3_list_products`) is unlimited free (teaser + `payload_preview`).
+- Daily free tier quota is enabled per IP for instant utility tools.
+- Paid access accepts `Authorization: Bearer dambak_...`, `X-API-Key`, or `x402` (`X-PAYMENT` / `PAYMENT-SIGNATURE` via EIP-3009 or direct Base USDC `txHash`).
+- **Self-Service API Key:** Send Base mainnet USDC to `0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e` and call `POST https://mcp.dambak.dev/api/v1/keys/issue` (or MCP tool `dambak_issue_api_key`) with `{"tx_hash": "0x..."}` to automatically mint/top up a prepaid `dambak_...` key.
 - **Network:** `base` (Base USDC: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
 - **PayTo:** `0xe4f9693B8c23917BAB8fb5F5E8153fEfbfd6c98e`
+- **x402 Facilitators:** `https://facilitator.payai.network`, `https://x402.roundhouseai.io`
 
 ## Quick Connect (Streamable HTTP Direct — Primary)
 ```bash
